@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COTEC - Curso Gratuito de Operador de Computador | Governo de Goiás</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cotec: {
+                            navy: '#002B49',
+                            blue: '#0056B3',
+                            lightBlue: '#E6F0FA',
+                            green: '#00875A',
+                            greenHover: '#006C47',
+                            yellow: '#F7A600',
+                            grayLight: '#F8F9FA',
+                            cardBg: '#FFFFFF',
+                        }
+                    },
+                    boxShadow: {
+                        'custom': '0 10px 25px -5px rgba(0, 43, 73, 0.08), 0 8px 10px -6px rgba(0, 43, 73, 0.04)',
+                        'floating': '0 20px 30px -10px rgba(0, 0, 0, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animações e ajustes de UI */
+        .avatar-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+        /* Balão de fala posicionado no topo da imagem apontando para baixo */
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: #FFFFFF transparent;
+            display: block;
+            width: 0;
+        }
+    </style>
+</head>
+<body class="bg-cotec-grayLight text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Top Bar Institucional -->
+    <div class="bg-cotec-navy text-white text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-cotec-yellow"></span>
+                <span>Governo do Estado de Goiás — Secretaria de Estado da Retomada</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-4 text-slate-300">
+                <a href="https://cotec.go.gov.br" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Portal COTEC</a>
+                <span>|</span>
+                <span class="flex items-center gap-1"><i class="fas me-1 fa-phone"></i> 0800 642 0100</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar Sticky -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-cotec-blue rounded-lg p-1" aria-label="COTEC Goiás Home">
+                    <img src="https://cotec.go.gov.br/assets/images/logo.png" alt="Logo COTEC Goiás" class="h-10 w-auto object-contain" onerror="this.onerror=null; this.src='https://placehold.co/160x50/002B49/FFFFFF?text=COTEC+Goi%C3%A1s';">
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-slate-600 text-sm">
+                    <a href="#sobre" class="hover:text-cotec-blue transition-colors">Sobre o Curso</a>
+                    <a href="#modulos" class="hover:text-cotec-blue transition-colors">Conteúdo</a>
+                    <a href="#beneficios" class="hover:text-cotec-blue transition-colors">Vantagens</a>
+                    <a href="#faq" class="hover:text-cotec-blue transition-colors">Dúvidas (FAQ)</a>
+                </nav>
+
+                <!-- CTA Button Header -->
+                <div class="hidden md:flex items-center gap-4">
+                    <button onclick="openModal()" class="bg-cotec-green hover:bg-cotec-greenHover text-white font-semibold px-6 py-2.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fas fa-edit"></i>
+                        <span>Inscreva-se Agora</span>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:text-cotec-navy hover:bg-slate-100 focus:outline-none" aria-label="Abrir menu de navegação">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#sobre" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium hover:text-cotec-blue">Sobre o Curso</a>
+            <a href="#modulos" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium hover:text-cotec-blue">Conteúdo Programático</a>
+            <a href="#beneficios" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium hover:text-cotec-blue">Vantagens</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 font-medium hover:text-cotec-blue">Dúvidas Frequentes</a>
+            <div class="pt-2">
+                <button onclick="openModal(); toggleMobileMenu();" class="w-full bg-cotec-green text-white font-semibold py-3 rounded-xl shadow-md text-center flex justify-center items-center gap-2">
+                    <i class="fas fa-edit"></i> Garanta Sua Vaga
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section com Avatar Ajustado -->
+        <section class="relative bg-gradient-to-b from-cotec-lightBlue/60 via-white to-cotec-grayLight pt-8 pb-16 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Text Content Left -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                        <div class="inline-flex items-center gap-2 bg-cotec-blue/10 text-cotec-blue font-semibold px-4 py-1.5 rounded-full text-xs sm:text-sm border border-cotec-blue/20">
+                            <span class="w-2 h-2 rounded-full bg-cotec-green animate-pulse"></span>
+                            100% Gratuito | Qualificação Profissional COTEC
+                        </div>
+                        
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-cotec-navy leading-tight">
+                            Transforme seu Futuro com o Curso de <span class="text-cotec-blue underline decoration-cotec-yellow decoration-4 underline-offset-4">Operador de Computador</span>
+                        </h1>
+                        
+                        <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Domine o Windows, Pacote Office (Word, Excel e PowerPoint) e navegação segura na Internet. A porta de entrada perfeita para o mercado de trabalho digital.
+                        </p>
+
+                        <!-- Quick Badges -->
+                        <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-3 text-xs sm:text-sm font-medium text-slate-700">
+                            <span class="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg shadow-sm border border-slate-200">
+                                <i class="fas fa-certificate text-cotec-yellow"></i> Certificado Oficial
+                            </span>
+                            <span class="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg shadow-sm border border-slate-200">
+                                <i class="fas fa-clock text-cotec-blue"></i> Carga Horária Completa
+                            </span>
+                            <span class="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg shadow-sm border border-slate-200">
+                                <i class="fas fa-user-graduate text-cotec-green"></i> Sem Custos
+                            </span>
+                        </div>
+
+                        <!-- CTA buttons hero -->
+                        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <button onclick="openModal()" class="w-full sm:w-auto bg-cotec-green hover:bg-cotec-greenHover text-white font-bold text-lg px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                                <span>Quero me Inscrever Agora</span>
+                                <i class="fas fa-arrow-right text-sm"></i>
+                            </button>
+                            <a href="#modulos" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-cotec-navy border border-slate-300 font-semibold text-base px-6 py-4 rounded-xl shadow-sm transition-all text-center">
+                                Ver Conteúdo
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Avatar + Visual Right (Organizado em pilha vertical limpa sem sobreposição) -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center space-y-4">
+                        
+                        <!-- Speech Bubble (Posicionado totalmente ACIMA do avatar) -->
+                        <div class="speech-bubble relative z-20 bg-white p-4 sm:p-5 rounded-2xl shadow-lg border border-slate-100 w-full max-w-xs text-center border-l-4 border-l-cotec-yellow">
+                            <div class="flex items-center justify-center gap-2 mb-1">
+                                <span class="font-bold text-cotec-navy text-sm">Assistente Virtual COTEC</span>
+                                <span class="text-xs bg-cotec-lightBlue text-cotec-blue px-2 py-0.5 rounded-full font-semibold">Tutor</span>
+                            </div>
+                            <p class="text-slate-700 text-xs sm:text-sm leading-snug">
+                                "Olá! Quer aprender informática do zero ao avançado de forma prática e com certificado do Governo de Goiás? Vem com a gente!"
+                            </p>
+                        </div>
+
+                        <!-- Avatar Frame (Visualização integral do rosto e corpo) -->
+                        <div class="relative avatar-float z-10 bg-gradient-to-tr from-cotec-blue to-cotec-navy p-3 rounded-3xl shadow-floating">
+                            <div class="bg-white rounded-2xl overflow-hidden p-2">
+                                <img src="https://raw.githubusercontent.com/gabrielaavelino/gabrielaavelino.github.io/refs/heads/main/avatar.png" 
+                                     alt="Avatar da Assistente Virtual COTEC" 
+                                     class="w-64 sm:w-72 md:w-80 h-auto object-contain rounded-xl block mx-auto"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/320x380/002B49/FFFFFF?text=Avatar+COTEC';">
+                            </div>
+                            <!-- Badge de Status abaixo do Avatar -->
+                            <div class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 bg-cotec-yellow text-cotec-navy font-bold px-4 py-1.5 rounded-full shadow-md text-xs flex items-center gap-1.5 border border-white whitespace-nowrap">
+                                <i class="fas fa-check-circle"></i> Vagas Abertas
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Destaques Rápidos / Statistics Section -->
+        <section class="py-10 bg-white border-y border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div class="p-4 rounded-2xl bg-cotec-grayLight border border-slate-100 hover:border-cotec-blue/30 transition-all">
+                        <div class="w-12 h-12 mx-auto mb-3 bg-cotec-lightBlue text-cotec-blue rounded-xl flex items-center justify-center text-xl">
+                            <i class="fas fa-hand-holding-dollar"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-cotec-navy">100% Gratuito</h3>
+                        <p class="text-slate-500 text-xs sm:text-sm mt-1">Sem taxas de inscrição ou mensalidade</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-cotec-grayLight border border-slate-100 hover:border-cotec-blue/30 transition-all">
+                        <div class="w-12 h-12 mx-auto mb-3 bg-emerald-50 text-cotec-green rounded-xl flex items-center justify-center text-xl">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-cotec-navy">Certificado</h3>
+                        <p class="text-slate-500 text-xs sm:text-sm mt-1">Reconhecido no mercado de trabalho</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-cotec-grayLight border border-slate-100 hover:border-cotec-blue/30 transition-all">
+                        <div class="w-12 h-12 mx-auto mb-3 bg-amber-50 text-cotec-yellow rounded-xl flex items-center justify-center text-xl">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-cotec-navy">Prático</h3>
+                        <p class="text-slate-500 text-xs sm:text-sm mt-1">Aulas práticas voltadas ao mercado</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-cotec-grayLight border border-slate-100 hover:border-cotec-blue/30 transition-all">
+                        <div class="w-12 h-12 mx-auto mb-3 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-cotec-navy">Governo GO</h3>
+                        <p class="text-slate-500 text-xs sm:text-sm mt-1">Qualificação profissional oficial</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre o Curso & Para Quem É -->
+        <section id="sobre" class="py-16 bg-cotec-grayLight">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-xs uppercase font-bold text-cotec-blue tracking-widest mb-2">Conheça a Formação</h2>
+                    <p class="text-3xl font-extrabold text-cotec-navy">Desenvolva habilidades essenciais para qualquer escritório</p>
+                    <p class="text-slate-600 mt-3 text-base">O curso de Operador de Computador capacita você para utilizar o computador de maneira objetiva e eficiente nas tarefas diárias do trabalho e estudo.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                    <!-- Card Para Quem É -->
+                    <div class="bg-white p-8 rounded-2xl shadow-custom border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 rounded-lg bg-cotec-blue text-white flex items-center justify-center font-bold">
+                                    <i class="fas fa-users text-lg"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-cotec-navy">Para quem é este curso?</h3>
+                            </div>
+                            
+                            <ul class="space-y-4 text-slate-700">
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-check-circle text-cotec-green text-lg mt-0.5"></i>
+                                    <span><strong>Iniciantes em tecnologia:</strong> Quem deseja perder o medo do computador e aprender do zero.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-check-circle text-cotec-green text-lg mt-0.5"></i>
+                                    <span><strong>Primeiro Emprego:</strong> Jovens que buscam se destacar em seleções de jovem aprendiz ou assistente.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-check-circle text-cotec-green text-lg mt-0.5"></i>
+                                    <span><strong>Recolocação Profissional:</strong> Adultos que precisam atualizar seus conhecimentos administrativos.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fas fa-check-circle text-cotec-green text-lg mt-0.5"></i>
+                                    <span><strong>Empreendedores:</strong> Pessoas que desejam criar planilhas, documentos e rotinas digitais para seu negócio.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card Benefícios & Oportunidades -->
+                    <div class="bg-white p-8 rounded-2xl shadow-custom border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 rounded-lg bg-cotec-green text-white flex items-center justify-center font-bold">
+                                    <i class="fas fa-briefcase text-lg"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-cotec-navy">Onde você poderá atuar?</h3>
+                            </div>
+
+                            <p class="text-slate-600 mb-6">A informática básica é um pré-requisito fundamental em quase todas as vagas no mercado de trabalho atual. Ao se formar no COTEC, você estará apto a trabalhar em:</p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-medium text-sm flex items-center gap-2">
+                                    <i class="fas fa-building-user text-cotec-blue"></i> Escritórios e Comércio
+                                </div>
+                                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-medium text-sm flex items-center gap-2">
+                                    <i class="fas fa-headset text-cotec-blue"></i> Atendimento ao Cliente
+                                </div>
+                                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-medium text-sm flex items-center gap-2">
+                                    <i class="fas fa-boxes-packing text-cotec-blue"></i> Recepção e Estoque
+                                </div>
+                                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 font-medium text-sm flex items-center gap-2">
+                                    <i class="fas fa-file-invoice-dollar text-cotec-blue"></i> Auxiliar Administrativo
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100">
+                            <button onclick="openModal()" class="w-full bg-cotec-blue/10 hover:bg-cotec-blue text-cotec-blue hover:text-white font-semibold py-2.5 rounded-xl transition-colors text-center text-sm">
+                                Quero me qualificar gratuitamente
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conteúdo do Curso / Módulos Accordion & Grid -->
+        <section id="modulos" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-xs uppercase font-bold text-cotec-blue tracking-widest mb-2">Grade Curricular</h2>
+                    <p class="text-3xl font-extrabold text-cotec-navy">O que você vai aprender no curso</p>
+                    <p class="text-slate-600 mt-2">Conteúdo prático desenvolvido para dar autonomia completa no computador.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Módulo 1 -->
+                    <div class="bg-cotec-grayLight rounded-2xl p-6 border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl font-bold mb-4">
+                                <i class="fab fa-windows"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-cotec-blue uppercase tracking-wider">Módulo 1</span>
+                            <h3 class="text-lg font-bold text-cotec-navy mt-1 mb-3">Introdução ao Windows & Hardware</h3>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li class="flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-cotec-yellow"></i> Componentes do Computador</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-cotec-yellow"></i> Área de Trabalho & Arquivos</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-cotec-yellow"></i> Atalhos e Configurações</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Módulo 2 -->
+                    <div class="bg-cotec-grayLight rounded-2xl p-6 border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl font-bold mb-4">
+                                <i class="fas fa-file-word"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-cotec-blue uppercase tracking-wider">Módulo 2</span>
+                            <h3 class="text-lg font-bold text-cotec-navy mt-1 mb-3">Microsoft Word & Documentos</h3>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li class="flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-cotec-yellow"></i> Formatação de Textos (ABNT)</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-cotec-yellow"></i> Criação de Ofícios e Currículos</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-cotec-yellow"></i> Tabelas e Impressão</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Módulo 3 -->
+                    <div class="bg-cotec-grayLight rounded-2xl p-6 border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl font-bold mb-4">
+                                <i class="fas fa-file-excel"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-cotec-blue uppercase tracking-wider">Módulo 3</span>
+                            <h3 class="text-lg font-bold text-cotec-navy mt-1 mb-3">Microsoft Excel & Planilhas</h3>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li class="flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-cotec-yellow"></i> Fórmulas e Funções Básicas</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-cotec-yellow"></i> Organização de Dados e Tabelas</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-cotec-yellow"></i> Criação de Gráficos Simples</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Módulo 4 -->
+                    <div class="bg-cotec-grayLight rounded-2xl p-6 border border-slate-200 hover:shadow-lg transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold mb-4">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-cotec-blue uppercase tracking-wider">Módulo 4</span>
+                            <h3 class="text-lg font-bold text-cotec-navy mt-1 mb-3">Internet & Segurança Digital</h3>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li class="flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-cotec-yellow"></i> Navegação Eficiente & E-mails</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-cotec-yellow"></i> Pesquisas e Armazenamento Nuvem</li>
+                                <li class="flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-cotec-yellow"></i> Boas Práticas e Prevenção de Golpes</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção CTA Intermediária com Avatar -->
+        <section id="beneficios" class="py-14 bg-gradient-to-r from-cotec-navy to-cotec-blue text-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                    
+                    <div class="flex items-center gap-6">
+                        <img src="https://raw.githubusercontent.com/gabrielaavelino/gabrielaavelino.github.io/refs/heads/main/avatar.png" 
+                             alt="Avatar COTEC" 
+                             class="w-20 h-20 rounded-full border-2 border-cotec-yellow bg-white object-cover shadow-lg hidden sm:block"
+                             onerror="this.onerror=null; this.src='https://placehold.co/100x100/002B49/FFFFFF?text=Avatar';">
+                        <div>
+                            <h3 class="text-2xl font-bold">Não perca a chance de transformar seu currículo!</h3>
+                            <p class="text-slate-200 text-sm mt-1">Vagas limitadas por turma para garantir atendimento com qualidade.</p>
+                        </div>
+                    </div>
+
+                    <button onclick="openModal()" class="w-full md:w-auto bg-cotec-yellow hover:bg-amber-400 text-cotec-navy font-bold px-8 py-3.5 rounded-xl shadow-lg transition-all text-center whitespace-nowrap">
+                        Garantir Minha Vaga Grátis
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section (Accordion) -->
+        <section id="faq" class="py-16 bg-cotec-grayLight">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-xs uppercase font-bold text-cotec-blue tracking-widest mb-2">Tire suas Dúvidas</h2>
+                    <p class="text-3xl font-extrabold text-cotec-navy">Perguntas Frequentes</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- FAQ 1 -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left font-semibold text-cotec-navy flex justify-between items-center focus:outline-none">
+                            <span>O curso é realmente 100% gratuito?</span>
+                            <i id="faq-icon-1" class="fas fa-chevron-down text-cotec-blue transition-transform"></i>
+                        </button>
+                        <div id="faq-answer-1" class="hidden px-6 pb-4 text-slate-600 text-sm border-t border-slate-100 pt-3">
+                            Sim! O curso é totalmente gratuito, sem cobrança de taxas de inscrição, mensalidades ou emissão de certificado. É financiado pelo Governo do Estado de Goiás por meio da Secretaria da Retomada e COTEC.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left font-semibold text-cotec-navy flex justify-between items-center focus:outline-none">
+                            <span>Quais são os pré-requisitos para fazer a inscrição?</span>
+                            <i id="faq-icon-2" class="fas fa-chevron-down text-cotec-blue transition-transform"></i>
+                        </button>
+                        <div id="faq-answer-2" class="hidden px-6 pb-4 text-slate-600 text-sm border-t border-slate-100 pt-3">
+                            Em geral, é necessário ter idade mínima de 14 ou 16 anos (conforme edital da unidade) e ensino fundamental incompleto ou completo. Não é necessário ter conhecimento prévio em informática.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button onclick="toggleFaq(3)" class="w-full px-6 py-4 text-left font-semibold text-cotec-navy flex justify-between items-center focus:outline-none">
+                            <span>Como recebo meu certificado?</span>
+                            <i id="faq-icon-3" class="fas fa-chevron-down text-cotec-blue transition-transform"></i>
+                        </button>
+                        <div id="faq-answer-3" class="hidden px-6 pb-4 text-slate-600 text-sm border-t border-slate-100 pt-3">
+                            Após concluir as aulas e obter a frequência mínima exigida (geralmente 75%), o aluno recebe o certificado oficial de qualificação profissional emitido pelo COTEC Goiás.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                        <button onclick="toggleFaq(4)" class="w-full px-6 py-4 text-left font-semibold text-cotec-navy flex justify-between items-center focus:outline-none">
+                            <span>Onde as aulas são ministradas?</span>
+                            <i id="faq-icon-4" class="fas fa-chevron-down text-cotec-blue transition-transform"></i>
+                        </button>
+                        <div id="faq-answer-4" class="hidden px-6 pb-4 text-slate-600 text-sm border-t border-slate-100 pt-3">
+                            As aulas acontecem nos laboratórios de informática equipados das unidades presenciais do COTEC distribuídas pelo estado de Goiás ou via polos parceiros.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Pré-Inscrição Interativo -->
+    <div id="modal-inscricao" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden relative border border-slate-100 my-8 transform transition-all">
+            
+            <!-- Modal Header -->
+            <div class="bg-cotec-navy text-white p-6 relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-300 hover:text-white p-2 rounded-full focus:outline-none" aria-label="Fechar Modal">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+                <div class="flex items-center gap-3">
+                    <img src="https://raw.githubusercontent.com/gabrielaavelino/gabrielaavelino.github.io/refs/heads/main/avatar.png" alt="Avatar" class="w-12 h-12 rounded-full bg-white p-0.5 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/50x50/002B49/FFFFFF?text=Avatar';">
+                    <div>
+                        <h3 class="text-xl font-bold">Pré-Inscrição COTEC</h3>
+                        <p class="text-xs text-slate-200">Preencha os dados abaixo para iniciar sua vaga</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Form Body -->
+            <form id="form-inscricao" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Nome Completo *</label>
+                    <input type="text" required placeholder="Digite seu nome completo" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-cotec-blue focus:border-cotec-blue outline-none text-slate-800 text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">E-mail *</label>
+                        <input type="email" required placeholder="seu.email@exemplo.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-cotec-blue focus:border-cotec-blue outline-none text-slate-800 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">WhatsApp / Telefone *</label>
+                        <input type="tel" required placeholder="(62) 99999-9999" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-cotec-blue focus:border-cotec-blue outline-none text-slate-800 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Sua Cidade em Goiás *</label>
+                    <select required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-cotec-blue focus:border-cotec-blue outline-none text-slate-800 text-sm bg-white">
+                        <option value="">Selecione a cidade mais próxima</option>
+                        <option value="goiania">Goiânia</option>
+                        <option value="aparecida">Aparecida de Goiânia</option>
+                        <option value="anapolis">Anápolis</option>
+                        <option value="ceres">Ceres</option>
+                        <option value="goiatuba">Goiatuba</option>
+                        <option value="cristalina">Cristalina</option>
+                        <option value="outra">Outro Município</option>
+                    </select>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-cotec-green hover:bg-cotec-greenHover text-white font-bold py-3.5 rounded-xl shadow-md transition-all text-center flex justify-center items-center gap-2">
+                        <span>Confirmar Pré-Inscrição</span>
+                        <i class="fas fa-paper-plane text-xs"></i>
+                    </button>
+                </div>
+
+                <p class="text-xs text-slate-400 text-center">Seus dados estão protegidos de acordo com a LGPD e serão utilizados apenas para contato institucional do COTEC Goiás.</p>
+            </form>
+
+            <!-- Feedback de Sucesso do Form -->
+            <div id="form-success" class="hidden p-8 text-center space-y-4">
+                <div class="w-16 h-16 bg-emerald-100 text-cotec-green rounded-full flex items-center justify-center text-3xl mx-auto">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h4 class="text-2xl font-bold text-cotec-navy">Pré-Inscrição Realizada!</h4>
+                <p class="text-slate-600 text-sm">
+                    Obrigado por seu interesse no curso de Operador de Computador do COTEC Goiás. Em breve nossa equipe entrará em contato com as instruções da sua turma.
+                </p>
+                <button onclick="closeModal()" class="bg-cotec-blue text-white font-semibold px-6 py-2.5 rounded-xl shadow hover:bg-cotec-navy transition-colors">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Institucional -->
+    <footer class="bg-cotec-navy text-white pt-12 pb-6 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+                
+                <!-- Logo & Sobre Footer -->
+                <div class="md:col-span-5 space-y-4">
+                    <img src="https://cotec.go.gov.br/assets/images/logo.png" alt="Logo COTEC" class="h-12 w-auto bg-white p-2 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/180x50/002B49/FFFFFF?text=COTEC+Goi%C3%A1s';">
+                    <p class="text-slate-300 text-sm max-w-sm leading-relaxed">
+                        Os Colégios Tecnológicos do Estado de Goiás (COTEC) oferecem ensino gratuito e de qualidade focado na inserção no mercado de trabalho e desenvolvimento regional.
+                    </p>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-bold text-cotec-yellow uppercase text-xs tracking-wider">Links Úteis</h4>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><a href="https://cotec.go.gov.br" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Portal Oficial COTEC</a></li>
+                        <li><a href="#modulos" class="hover:text-white transition-colors">Grade Curricular</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">Perguntas Frequentes</a></li>
+                        <li><a href="https://www.retomada.go.gov.br" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Secretaria da Retomada</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contato e Governo -->
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="font-bold text-cotec-yellow uppercase text-xs tracking-wider">Atendimento Institucional</h4>
+                    <p class="text-sm text-slate-300"><i class="fas fa-map-marker-alt text-cotec-yellow me-2"></i> Estado de Goiás, Brasil</p>
+                    <p class="text-sm text-slate-300"><i class="fas fa-phone text-cotec-yellow me-2"></i> 0800 642 0100</p>
+                    <div class="flex gap-3 pt-2">
+                        <a href="https://www.instagram.com/cotecgoias/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:bg-cotec-blue transition-colors" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/cotecgoias" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 hover:text-white hover:bg-cotec-blue transition-colors" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+                <p>© 2026 COTEC - Governo do Estado de Goiás. Todos os direitos reservados.</p>
+                <p class="flex items-center gap-1">
+                    Desenvolvido com padrão de acessibilidade e experiência de usuário UX/UI.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interatividade JavaScript -->
+    <script>
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Toggle Accordion FAQ
+        function toggleFaq(index) {
+            const answer = document.getElementById(`faq-answer-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                answer.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Open & Close Modal
+        function openModal() {
+            const modal = document.getElementById('modal-inscricao');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal-inscricao');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            // Reset form view after animation
+            setTimeout(() => {
+                document.getElementById('form-inscricao').classList.remove('hidden');
+                document.getElementById('form-success').classList.add('hidden');
+            }, 300);
+        }
+
+        // Handle Form Submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            // Hide Form and Show Success Message
+            document.getElementById('form-inscricao').classList.add('hidden');
+            document.getElementById('form-success').classList.remove('hidden');
+        }
+
+        // Close modal when clicking outside box
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal-inscricao');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
